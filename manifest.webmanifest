@@ -1,0 +1,10 @@
+{
+  "name": "Puglia Itinerary Planner",
+  "short_name": "Puglia Trip",
+  "description": "A shared Puglia vacation itinerary planner with Google Maps.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#0b7a87",
+  "icons": []
+}

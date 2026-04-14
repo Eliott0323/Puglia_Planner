@@ -1,0 +1,521 @@
+:root {
+  --ink: #17211e;
+  --muted: #5b6862;
+  --paper: #fffdf8;
+  --wash: #f7f1e4;
+  --stone: #e8e1d1;
+  --line: rgba(23, 33, 30, 0.14);
+  --sea: #0b7a87;
+  --sea-dark: #075762;
+  --tomato: #d63f2f;
+  --olive: #5f7f3a;
+  --lemon: #f3ca40;
+  --shadow: 0 18px 42px rgba(23, 33, 30, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(11, 122, 135, 0.08) 0 1px, transparent 1px 100%),
+    linear-gradient(180deg, rgba(95, 127, 58, 0.07), transparent 36%),
+    var(--paper);
+  background-size: 48px 48px, auto, auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.planner-shell {
+  width: min(1720px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 20px 0 28px;
+}
+
+.trip-topbar {
+  min-height: 188px;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.15fr) minmax(420px, 0.85fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.trip-title-block,
+.trip-controls,
+.left-panel,
+.map-workspace,
+.selected-stop {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: var(--shadow);
+}
+
+.trip-title-block {
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fffdf8;
+  background:
+    linear-gradient(90deg, rgba(9, 60, 64, 0.88), rgba(9, 60, 64, 0.46)),
+    url("https://commons.wikimedia.org/wiki/Special:Redirect/file/I_trulli%2C_Alberobello_-_Puglia%2C_Italia.jpg?width=1600") center 58% / cover;
+}
+
+.trip-controls {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.7fr;
+  gap: 12px;
+  align-content: end;
+  padding: 18px;
+  background:
+    linear-gradient(135deg, rgba(243, 202, 64, 0.2), transparent 42%),
+    rgba(255, 253, 248, 0.96);
+}
+
+.share-panel {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.share-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: 0.72;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  line-height: 1;
+}
+
+h1 {
+  max-width: 11ch;
+  font-size: clamp(2.2rem, 5vw, 5.4rem);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 2vw, 2.2rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.8rem);
+}
+
+.trip-copy {
+  max-width: 58ch;
+  margin: 14px 0 0;
+  line-height: 1.5;
+  color: rgba(255, 253, 248, 0.88);
+}
+
+label span,
+.quick-stats span,
+dt {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+input,
+select {
+  min-height: 42px;
+  padding: 9px 11px;
+}
+
+textarea {
+  padding: 10px 11px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid rgba(11, 122, 135, 0.18);
+  border-color: rgba(11, 122, 135, 0.72);
+}
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: minmax(420px, 0.85fr) minmax(520px, 1.15fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.left-panel {
+  padding: 18px;
+}
+
+.panel-toolbar,
+.map-header,
+.editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.primary-btn {
+  background: var(--tomato);
+  color: #ffffff;
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--sea);
+  color: #ffffff;
+}
+
+.ghost-btn {
+  background: rgba(23, 33, 30, 0.07);
+  color: var(--ink);
+}
+
+.delete-btn {
+  color: #b22222;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.ghost-btn:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn:hover {
+  background: #b83228;
+}
+
+.secondary-btn:hover {
+  background: var(--sea-dark);
+}
+
+.quick-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.quick-stats article {
+  min-height: 78px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff, rgba(232, 225, 209, 0.5));
+}
+
+.quick-stats strong {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.day-plan {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(95, 127, 58, 0.1), transparent 48%),
+    rgba(255, 255, 255, 0.78);
+}
+
+.day-plan-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notes-list {
+  display: grid;
+  gap: 10px;
+}
+
+.stop-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.stop-item.is-selected {
+  border-color: rgba(11, 122, 135, 0.75);
+  box-shadow: 0 0 0 3px rgba(11, 122, 135, 0.14);
+}
+
+.stop-select {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  border: 0;
+  padding: 14px;
+  text-align: left;
+  color: var(--ink);
+  background: linear-gradient(90deg, rgba(11, 122, 135, 0.08), transparent);
+  cursor: pointer;
+}
+
+.stop-day {
+  width: 56px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--sea);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.stop-title,
+.stop-meta,
+.stop-price {
+  display: block;
+}
+
+.stop-title {
+  font-size: 1.02rem;
+}
+
+.stop-meta,
+.stop-price {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.stop-editor {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-top: 1px solid var(--line);
+  background: rgba(247, 241, 228, 0.46);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 0.75fr 0.8fr;
+  gap: 10px;
+}
+
+.map-panel {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  grid-template-columns: 0.48fr 1fr;
+  grid-template-areas:
+    "photo map"
+    "selected map";
+  gap: 18px;
+}
+
+.map-hero {
+  grid-area: photo;
+  min-height: 310px;
+  display: flex;
+  align-items: end;
+  padding: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #fffdf8;
+  background:
+    linear-gradient(180deg, transparent 18%, rgba(9, 60, 64, 0.82)),
+    url("https://commons.wikimedia.org/wiki/Special:Redirect/file/Olive_Grove_-_panoramio.jpg?width=1200") center / cover;
+  box-shadow: var(--shadow);
+}
+
+.map-workspace {
+  grid-area: map;
+  min-height: 660px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 16px;
+}
+
+#googleMap {
+  width: 100%;
+  min-height: 560px;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--wash);
+}
+
+.selected-stop {
+  grid-area: selected;
+  padding: 18px;
+  align-self: stretch;
+}
+
+.selected-details {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.selected-details div {
+  padding: 12px;
+  border-left: 4px solid var(--lemon);
+  background: rgba(243, 202, 64, 0.14);
+}
+
+.selected-details dd {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.empty-state {
+  padding: 26px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 1180px) {
+  .trip-topbar,
+  .planner-grid,
+  .map-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    position: static;
+    grid-template-areas:
+      "map"
+      "selected"
+      "photo";
+  }
+
+  .map-workspace {
+    min-height: 520px;
+  }
+
+  #googleMap {
+    min-height: 430px;
+  }
+}
+
+@media (max-width: 760px) {
+  .planner-shell {
+    width: min(100% - 18px, 100%);
+    padding-top: 9px;
+  }
+
+  .trip-topbar,
+  .planner-grid,
+  .map-panel {
+    gap: 10px;
+  }
+
+  .trip-title-block {
+    min-height: 250px;
+    padding: 18px;
+  }
+
+  .trip-controls,
+  .quick-stats,
+  .filters,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-toolbar,
+  .share-panel,
+  .day-plan-header,
+  .map-header,
+  .editor-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stop-select {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .stop-price {
+    grid-column: 2;
+  }
+}

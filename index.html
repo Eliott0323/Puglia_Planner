@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b7a87">
+  <title>Puglia Itinerary Planner</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="planner-shell">
+    <section class="trip-topbar" aria-label="Trip overview">
+      <div class="trip-title-block">
+        <p class="eyebrow">Puglia</p>
+        <h1>Vacation itinerary planner</h1>
+        <p class="trip-copy">Plan olive-grove mornings, Adriatic swims, hilltop dinners, and every transfer in one working view.</p>
+      </div>
+      <div class="trip-controls" aria-label="Trip settings">
+        <label>
+          <span>Trip name</span>
+          <input id="tripName" type="text" autocomplete="off">
+        </label>
+        <label>
+          <span>Start date</span>
+          <input id="startDate" type="date">
+        </label>
+        <label>
+          <span>Travelers</span>
+          <input id="travelers" type="number" min="1" max="20">
+        </label>
+        <div class="share-panel">
+          <button id="shareTripBtn" class="secondary-btn" type="button">Share trip link</button>
+          <p id="shareStatus" class="share-status" aria-live="polite">Open this from a hosted URL on any phone or iPad.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="planner-grid">
+      <aside class="left-panel" aria-label="Linear itinerary planner">
+        <div class="panel-toolbar">
+          <div>
+            <p class="eyebrow">Itinerary</p>
+            <h2 id="itineraryTitle">Classic timeline</h2>
+          </div>
+          <button id="addStopBtn" class="primary-btn" type="button">Add day</button>
+        </div>
+
+        <div class="quick-stats" aria-label="Trip stats">
+          <article>
+            <span>Notes</span>
+            <strong id="stopCount">0</strong>
+          </article>
+          <article>
+            <span>Nights</span>
+            <strong id="nightCount">0</strong>
+          </article>
+          <article>
+            <span>Selected</span>
+            <strong id="selectedDay">0</strong>
+          </article>
+          <article>
+            <span>Budget</span>
+            <strong id="budgetTotal">0</strong>
+          </article>
+        </div>
+
+        <div class="filters" aria-label="Itinerary filters">
+          <label>
+            <span>Day</span>
+            <select id="dayFilter"></select>
+          </label>
+        </div>
+
+        <div id="timeline" class="timeline" aria-live="polite"></div>
+      </aside>
+
+      <section class="map-panel" aria-label="Map and selected note">
+        <div class="map-hero" aria-label="Puglia landscape">
+          <div>
+            <p class="eyebrow">Southern Italy</p>
+            <h2>Trulli, olive trees, sea cliffs.</h2>
+          </div>
+        </div>
+
+        <div class="map-workspace">
+          <div class="map-header">
+            <div>
+              <p class="eyebrow">Google Maps</p>
+              <h2 id="mapTitle">Puglia route</h2>
+            </div>
+            <a id="openGoogleMaps" class="secondary-btn" target="_blank" rel="noreferrer">Open route</a>
+          </div>
+          <iframe id="googleMap" title="Google map for selected Puglia itinerary note" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="selected-stop" aria-live="polite">
+          <div>
+            <p class="eyebrow">Selected note</p>
+            <h2 id="selectedTitle">Choose a note</h2>
+          </div>
+          <dl class="selected-details">
+            <div>
+              <dt>When</dt>
+              <dd id="selectedWhen">-</dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd id="selectedWhere">-</dd>
+            </div>
+            <div>
+              <dt>Cost</dt>
+              <dd id="selectedPlan">-</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <template id="noteTemplate">
+    <article class="stop-item">
+      <button class="stop-select" type="button">
+        <span class="stop-day"></span>
+        <span class="stop-main">
+          <strong class="stop-title"></strong>
+          <small class="stop-meta"></small>
+        </span>
+        <span class="stop-price"></span>
+      </button>
+      <form class="stop-editor">
+        <div class="form-grid">
+          <label>
+            <span>Title</span>
+            <input class="title-input" type="text" autocomplete="off">
+          </label>
+          <label>
+            <span>Location</span>
+            <input class="location-input" type="text" autocomplete="off">
+          </label>
+          <label>
+            <span>Time</span>
+            <input class="time-input" type="time">
+          </label>
+          <label>
+            <span>Cost EUR</span>
+            <input class="budget-input" type="number" min="0" step="5">
+          </label>
+        </div>
+        <div class="editor-actions">
+          <button class="ghost-btn duplicate-btn" type="button">Duplicate</button>
+          <button class="ghost-btn delete-btn" type="button">Delete</button>
+        </div>
+      </form>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js");
+      });
+    }
+  </script>
+</body>
+</html>
