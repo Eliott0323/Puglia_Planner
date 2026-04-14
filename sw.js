@@ -1,4 +1,4 @@
-const cacheName = "puglia-itinerary-planner-v1";
+const cacheName = "puglia-itinerary-planner-v2";
 const localAssets = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(cacheName).then((cache) => cache.addAll(localAssets))
   );
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -19,6 +20,7 @@ self.addEventListener("activate", (event) => {
       keys.filter((key) => key !== cacheName).map((key) => caches.delete(key))
     ))
   );
+  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
@@ -26,7 +28,20 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  const url = new URL(event.request.url);
+
+  if (url.origin !== self.location.origin) {
+    event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(cacheName).then((cache) => cache.put(event.request, copy));
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

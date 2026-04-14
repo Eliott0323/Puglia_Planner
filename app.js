@@ -168,6 +168,19 @@ function hydrateFromUrl() {
 }
 
 function loadState() {
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.has("reset")) {
+    localStorage.removeItem(storageKey);
+    params.delete("reset");
+
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.search = params.toString();
+    window.history.replaceState(null, "", cleanUrl.toString());
+
+    return structuredClone(defaultState);
+  }
+
   const saved = localStorage.getItem(storageKey);
 
   if (!saved) {
